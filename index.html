@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sina Gholami | Computer vision for ophthalmic imaging</title>
-<meta name="description" content="Sina Gholami is a computer vision researcher and PhD candidate at UNC Charlotte building foundation models, federated learning and compact vision–language models for retinal OCT imaging.">
+<title>Sina Gholami | Computer vision and machine learning</title>
+<meta name="description" content="Sina Gholami builds computer vision and language models that hold up under domain shift: foundation models, distributed and federated learning, LLM pretraining and self-supervised learning. PhD in Computer Engineering, UNC Charlotte. Industry experience at Alcon, Carl Zeiss Meditec and Topcon Healthcare.">
 <meta name="author" content="Sina Gholami">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#000000">
@@ -13,8 +13,8 @@
 <!-- Link previews (LinkedIn, Slack, X, email) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sina Gholami">
-<meta property="og:title" content="Sina Gholami | Computer vision for ophthalmic imaging">
-<meta property="og:description" content="Foundation models, federated learning and compact vision–language models for retinal OCT. Selected work, publications, code and experience.">
+<meta property="og:title" content="Sina Gholami | Computer vision and machine learning">
+<meta property="og:description" content="Computer vision and language models that hold up under domain shift. PhD in Computer Engineering, UNC Charlotte. Industry ML at Alcon, Carl Zeiss Meditec and Topcon Healthcare.">
 <meta property="og:url" content="https://sinagh72.github.io/">
 <meta property="og:image" content="https://sinagh72.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -41,13 +41,14 @@
   "name": "Sina Gholami",
   "url": "https://sinagh72.github.io/",
   "email": "mailto:sina.gholami72@gmail.com",
-  "jobTitle": "PhD Candidate, Computer Engineering",
-  "affiliation": { "@type": "CollegeOrUniversity", "name": "University of North Carolina at Charlotte" },
+  "jobTitle": "Computer Vision and Machine Learning Researcher",
+  "worksFor": { "@type": "Organization", "name": "Alcon" },
   "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of North Carolina at Charlotte" },
     { "@type": "CollegeOrUniversity", "name": "University of Pisa" },
     { "@type": "CollegeOrUniversity", "name": "Bahá’í Institute for Higher Education" }
   ],
-  "knowsAbout": ["Computer vision", "Ophthalmic imaging", "Optical coherence tomography", "Federated learning", "Vision foundation models", "Vision–language models", "Diffusion models"],
+  "knowsAbout": ["Computer vision", "Domain generalization", "Distributed learning", "Federated learning", "Self-supervised learning", "Large language models", "Agentic AI", "Vision foundation models", "Vision–language models", "Diffusion models", "Ophthalmic imaging", "Optical coherence tomography"],
   "sameAs": [
     "https://scholar.google.com/citations?user=8UiUh70AAAAJ",
     "https://github.com/sinagh72",
@@ -204,7 +205,7 @@ b, strong { font-weight: 700; }
 }
 .lede {
   font-size: clamp(1.1875rem, 2.05vw, 1.5rem); line-height: 1.4;
-  max-width: 36ch; margin: 0 0 0.85rem;
+  max-width: 40ch; margin: 0 0 0.85rem; text-wrap: balance;
 }
 .hero-meta { font-size: 1rem; color: rgba(255,255,255,.74); max-width: 56ch; margin: 0 0 1.75rem; }
 .hero-actions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -243,8 +244,13 @@ b, strong { font-weight: 700; }
   margin: 0;
 }
 .section-body { min-width: 0; }
-.prose p { max-width: 66ch; margin: 0 0 1em; }
+.prose p { max-width: 66ch; margin: 0 0 1em; text-wrap: pretty; }
+.work p, .timeline li, .strengths li { text-wrap: pretty; }
 .prose p:last-child { margin-bottom: 0; }
+.strengths { list-style: none; margin: 0.25rem 0 1.4rem; padding: 0; max-width: 66ch; }
+.strengths li { padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+.strengths li:last-child { border-bottom: 1px solid var(--rule); }
+.strengths b { font-weight: 700; }
 .portrait { margin: 1.5rem 0 0; }
 .portrait img { display: block; width: 100%; max-width: 200px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
 @media (max-width: 860px) {
@@ -276,7 +282,7 @@ b, strong { font-weight: 700; }
 /* Experience and education */
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline > li {
-  display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 24px;
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 24px;
   padding: 0 0 1.9rem;
 }
 .timeline > li:last-child { padding-bottom: 0; }
@@ -366,8 +372,9 @@ b, strong { font-weight: 700; }
     <nav class="site-nav" id="site-nav" aria-label="Sections">
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#contact">Contact</a></li>
         <li data-cv><a href="cv.pdf">CV</a></li>
@@ -385,14 +392,14 @@ b, strong { font-weight: 700; }
   <div class="hero-intro">
     <div class="wrap">
       <h1>Sina Gholami</h1>
-      <p class="lede">I build computer vision models for retinal imaging that keep working across hospitals, devices and noisy labels.</p>
-      <p class="hero-meta">PhD candidate in Computer Engineering at UNC Charlotte, graduating December 2026, and data engineer at Alcon.</p>
+      <p class="lede">I build computer vision and language models that hold up when the data shifts, across hospitals, devices and noisy labels.</p>
+      <p class="hero-meta">PhD in Computer Engineering, UNC Charlotte. Data engineer at Alcon, previously at Carl Zeiss Meditec and Topcon Healthcare.</p>
       <ul class="hero-actions">
         <li><a class="btn btn-primary" href="mailto:sina.gholami72@gmail.com">Email me</a></li>
+        <li data-cv><a class="btn" href="cv.pdf">CV (PDF)</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/sina-gholami-b01161152/">LinkedIn</a></li>
         <li><a class="btn" href="https://scholar.google.com/citations?user=8UiUh70AAAAJ">Google Scholar</a></li>
         <li><a class="btn" href="https://github.com/sinagh72">GitHub</a></li>
-        <li><a class="btn" href="https://www.linkedin.com/in/sina-gholami-b01161152/">LinkedIn</a></li>
-        <li data-cv><a class="btn" href="cv.pdf">CV (PDF)</a></li>
       </ul>
     </div>
   </div>
@@ -416,9 +423,92 @@ b, strong { font-weight: 700; }
       </figure>
     </div>
     <div class="section-body prose">
-      <p>I’m a computer vision researcher working on generalizable, data-efficient deep learning for ophthalmic imaging. At UNC Charlotte’s Quantitative Imaging and AI Laboratory, advised by Dr. Minhaj Nur Alam, I pretrain vision foundation models on optical coherence tomography (OCT) from many institutions, keep them reliable under domain shift and noisy labels, make them small enough to run on site, and use diffusion and vision–language models where labeled data runs out.</p>
-      <p>My first-author work appears in <i>Communications Engineering</i> and the CVPR Workshops. I collaborate closely with retina specialists at Stanford’s Byers Eye Institute, the University of Illinois Chicago and Wake Forest School of Medicine, and I’ve taken the same methods into industry at Carl Zeiss Meditec, Topcon Healthcare and Alcon.</p>
-      <p>Next, I want to bring this work on external validation, generalization and efficient vision models to surgical video understanding.</p>
+      <p>I’m a machine learning researcher and engineer with a PhD in Computer Engineering from UNC Charlotte. I build computer vision and language models that keep working outside the lab, on data from many hospitals, imaging devices and imperfect labels, and I’ve brought these methods into industry at Alcon, Carl Zeiss Meditec and Topcon Healthcare.</p>
+      <ul class="strengths">
+        <li><b>Foundation models.</b> Self-supervised pretraining and adaptation of vision foundation models (DINOv3, ViT, masked image modeling), including a 2–5% segmentation Dice gain over supervised baselines at Zeiss.</li>
+        <li><b>Distributed learning.</b> Federated training across institutions that matches or beats centralized baselines, and spectral label-noise correction that recovers 77% of corrupted labels.</li>
+        <li><b>Language and multimodal models.</b> Domain-specific LLM pretraining and QLoRA fine-tuning (EYE-Llama), and a compact 247M-parameter vision–language model that outperforms larger ones.</li>
+        <li><b>Production ML.</b> An ML pipeline and Streamlit tool on AWS for CT, microscope and OCT inspection at Alcon, covered by more than 100 automated tests.</li>
+      </ul>
+      <p>My research centers on domain shift and generalization, distributed learning, large language model pretraining and self-supervised learning, with 25 publications, 9 as first author, including <i>Communications Engineering</i> and the CVPR Workshops. I work closely with retina specialists at Stanford, the University of Illinois Chicago and Wake Forest. Next, I’m taking this work toward agentic AI.</p>
+    </div>
+  </section>
+
+  <!-- ============ Experience ============ -->
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="rail"><h2 id="exp-h">Experience</h2></div>
+    <div class="section-body">
+      <ol class="timeline">
+        <li>
+          <p class="when">Aug 2026 – now</p>
+          <div>
+            <h3>Data Engineer, Alcon</h3>
+            <p class="org">Remote, United States</p>
+            <ul>
+              <li>Built a Streamlit tool and ML pipeline on AWS S3 for CT, microscope and OCT images: sub-pixel gap, eccentricity and seal-thickness measurement, plus unsupervised edge-defect detection with U-Net, PaDiM and PatchCore.</li>
+              <li>Covered the pipeline with more than 100 automated tests.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jun – Aug 2026</p>
+          <div>
+            <h3>Algorithm Intern, Topcon Healthcare</h3>
+            <p class="org">Remote, United States</p>
+            <ul>
+              <li>Improved cross-site generalization for diabetic retinopathy classification by building privacy-preserving federated learning pipelines across distributed multi-site clinical datasets, without centralizing patient data.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jun – Dec 2025</p>
+          <div>
+            <h3>AI/ML Engineer, Carl Zeiss Meditec</h3>
+            <p class="org">Remote, United States</p>
+            <ul>
+              <li>Improved segmentation Dice by 2–5% over supervised baselines by pretraining and adapting a DINOv3 vision foundation model to ophthalmic imaging, with smart cropping and WebDataset streaming for large-scale data loading.</li>
+              <li>Designed OCT denoising and enhancement pipelines (Gaussian, median, bilateral, wavelet and Wiener filtering) with quantitative tuning, improving image quality and downstream model performance.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">May 2023 – Dec 2026</p>
+          <div>
+            <h3>Graduate Research Assistant, UNC Charlotte</h3>
+            <p class="org">Charlotte, North Carolina</p>
+            <ul>
+              <li>Built vision foundation models, federated learning systems and label-noise correction methods for retinal OCT, with first-author papers in <i>Communications Engineering</i> and the CVPR Workshops. See <a href="#work">Selected work</a>.</li>
+              <li>Ran multi-institution studies with retina specialists at Stanford, UIC and Wake Forest.</li>
+              <li>Released code and models publicly: FedSIR on GitHub, EYE-Llama weights and datasets on Hugging Face.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jan 2023 – May 2024</p>
+          <div>
+            <h3>Graduate Teaching Assistant</h3>
+            <p class="org">Department of Electrical and Computer Engineering, UNC Charlotte</p>
+            <ul>
+              <li>Senior Design I and II (capstone), 2023–2024</li>
+              <li>Computer Programming, Spring 2024</li>
+              <li>AI for Robotics and Automation, Fall 2023</li>
+              <li>AI in Biomedical Applications, Spring 2023</li>
+              <li>Systems and Electronics Lab (ECGR 3155), Spring 2023</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Aug – Dec 2022</p>
+          <div>
+            <h3>AI/ML Engineer, FlySight S.r.l.</h3>
+            <p class="org">Livorno, Italy</p>
+            <ul>
+              <li>Improved aerial-imagery segmentation by about 20% with models combining convolution and attention, which also generalized better with limited data.</li>
+              <li>Automated large-scale TIFF imagery pipelines (download, tiling, segmentation, reconstruction) with multiprocessing and validation.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -501,76 +591,69 @@ b, strong { font-weight: 700; }
     </div>
   </section>
 
-  <!-- ============ Experience ============ -->
-  <section class="section" id="experience" aria-labelledby="exp-h">
-    <div class="rail"><h2 id="exp-h">Experience</h2></div>
+  <!-- ============ Skills ============ -->
+  <section class="section" id="skills" aria-labelledby="sk-h">
+    <div class="rail"><h2 id="sk-h">Skills</h2></div>
+    <div class="section-body">
+      <dl class="skills">
+        <div>
+          <dt>Methods</dt>
+          <dd>Vision foundation models (DINOv3, ViT, SwinV2, masked pretraining), self-supervised and contrastive learning, diffusion models, vision–language models, domain adaptation and generalization, federated learning, learning with noisy labels, segmentation (SAM), anomaly detection</dd>
+        </div>
+        <div>
+          <dt>Efficiency and scale</dt>
+          <dd>Compact architectures, parameter-efficient fine-tuning (QLoRA), distributed training (DeepSpeed), WebDataset streaming, multiprocessing data pipelines</dd>
+        </div>
+        <div>
+          <dt>Imaging data</dt>
+          <dd>OCT B-scans and volumes, OCT angiography, aerial imagery, industrial inspection imagery</dd>
+        </div>
+        <div>
+          <dt>Languages and tools</dt>
+          <dd>Python, C/C++, Java, SQL, Julia; PyTorch, Hugging Face, Flower, OpenCV, scikit-learn, TensorFlow; Git, Docker, Linux, Azure, AWS SageMaker, LaTeX</dd>
+        </div>
+        <div>
+          <dt>Spoken languages</dt>
+          <dd>English (fluent), Persian (native)</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ Education ============ -->
+  <section class="section" id="education" aria-labelledby="edu-h">
+    <div class="rail"><h2 id="edu-h">Education</h2></div>
     <div class="section-body">
       <ol class="timeline">
         <li>
-          <p class="when">Aug 2026 – now</p>
+          <p class="when">2023 – 2026</p>
           <div>
-            <h3>Data Engineer, Alcon</h3>
-            <p class="org">Remote, United States</p>
+            <h3>Ph.D., Computer Engineering</h3>
+            <p class="org">University of North Carolina at Charlotte</p>
             <ul>
-              <li>Built a Streamlit tool and ML pipeline on AWS S3 for CT, microscope and OCT images: sub-pixel gap, eccentricity and seal-thickness measurement, plus unsupervised edge-defect detection with U-Net, PaDiM and PatchCore.</li>
-              <li>Covered the pipeline with more than 100 automated tests.</li>
+              <li>Dissertation: <i>Foundation of Federated Learning Frameworks for Ophthalmic Diagnostics</i></li>
+              <li>GPA 4.0/4.0.</li>
             </ul>
           </div>
         </li>
         <li>
-          <p class="when">Jun – Aug 2026</p>
+          <p class="when">2019 – 2022</p>
           <div>
-            <h3>Algorithm Intern, Topcon Healthcare</h3>
-            <p class="org">Remote, United States</p>
+            <h3>M.Sc., Computer Engineering (Artificial Intelligence and Data Engineering)</h3>
+            <p class="org">University of Pisa, Italy</p>
             <ul>
-              <li>Built privacy-preserving federated learning pipelines for diabetic retinopathy classification across distributed multi-site clinical datasets, improving cross-site generalization without centralizing patient data.</li>
+              <li>Final grade 110/110.</li>
+              <li>Merit-based grant; admitted among the top seven candidates.</li>
             </ul>
           </div>
         </li>
         <li>
-          <p class="when">Jun – Dec 2025</p>
+          <p class="when">2012 – 2017</p>
           <div>
-            <h3>AI/ML Engineer, Carl Zeiss Meditec</h3>
-            <p class="org">Remote, United States</p>
+            <h3>B.Sc., Computer Science</h3>
+            <p class="org">Bahá’í Institute for Higher Education (BIHE), Tehran, Iran</p>
             <ul>
-              <li>Pretrained and adapted a DINOv3 vision foundation model to ophthalmic imaging, with smart cropping and WebDataset streaming for large-scale data loading; segmentation Dice improved by 2–5% over supervised baselines.</li>
-              <li>Designed OCT denoising and enhancement pipelines (Gaussian, median, bilateral, wavelet and Wiener filtering) with quantitative tuning, improving image quality and downstream model performance.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">May 2023 – now</p>
-          <div>
-            <h3>Graduate Research Assistant, Quantitative Imaging and AI Laboratory</h3>
-            <p class="org">Department of Electrical and Computer Engineering, UNC Charlotte. PI: Dr. Minhaj Nur Alam.</p>
-            <ul>
-              <li>Foundation models, federated learning, label-noise robustness, diffusion and vision–language models for OCT, with clinical partners at Stanford, UIC and Wake Forest. See <a href="#work">Selected work</a>.</li>
-              <li>Released code and models publicly: FedSIR on GitHub, EYE-Llama weights and datasets on Hugging Face.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">Jan 2023 – May 2024</p>
-          <div>
-            <h3>Graduate Teaching Assistant</h3>
-            <p class="org">Department of Electrical and Computer Engineering, UNC Charlotte</p>
-            <ul>
-              <li>Senior Design I and II (capstone), 2023–2024</li>
-              <li>Computer Programming, Spring 2024</li>
-              <li>AI for Robotics and Automation, Fall 2023</li>
-              <li>AI in Biomedical Applications, Spring 2023</li>
-              <li>Systems and Electronics Lab (ECGR 3155), Spring 2023</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">Aug – Dec 2022</p>
-          <div>
-            <h3>AI/ML Engineer, FlySight S.r.l.</h3>
-            <p class="org">Livorno, Italy</p>
-            <ul>
-              <li>Built segmentation models combining convolution and attention for aerial imagery, improving performance by about 20% and generalizing better with limited data.</li>
-              <li>Automated large-scale TIFF imagery pipelines (download, tiling, segmentation, reconstruction) with multiprocessing and validation.</li>
+              <li>GPA 3.56/4.0.</li>
             </ul>
           </div>
         </li>
@@ -822,47 +905,6 @@ b, strong { font-weight: 700; }
     </div>
   </section>
 
-  <!-- ============ Education ============ -->
-  <section class="section" id="education" aria-labelledby="edu-h">
-    <div class="rail"><h2 id="edu-h">Education</h2></div>
-    <div class="section-body">
-      <ol class="timeline">
-        <li>
-          <p class="when">2023 – 2026</p>
-          <div>
-            <h3>Ph.D., Computer Engineering</h3>
-            <p class="org">University of North Carolina at Charlotte</p>
-            <ul>
-              <li>Dissertation: <i>Foundation of Federated Learning Frameworks for Ophthalmic Diagnostics</i></li>
-              <li>Advisor: Dr. Minhaj Nur Alam. GPA 4.0/4.0. Expected December 2026.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">2019 – 2022</p>
-          <div>
-            <h3>M.Sc., Computer Engineering (Artificial Intelligence and Data Engineering)</h3>
-            <p class="org">University of Pisa, Italy</p>
-            <ul>
-              <li>Final grade 110/110.</li>
-              <li>Merit-based grant; admitted among the top seven candidates.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">2012 – 2017</p>
-          <div>
-            <h3>B.Sc., Computer Science</h3>
-            <p class="org">Bahá’í Institute for Higher Education (BIHE), Tehran, Iran</p>
-            <ul>
-              <li>GPA 3.56/4.0.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
   <!-- ============ Honors ============ -->
   <section class="section" id="honors" aria-labelledby="hon-h">
     <div class="rail"><h2 id="hon-h">Honors and awards</h2></div>
@@ -879,40 +921,11 @@ b, strong { font-weight: 700; }
     </div>
   </section>
 
-  <!-- ============ Skills ============ -->
-  <section class="section" id="skills" aria-labelledby="sk-h">
-    <div class="rail"><h2 id="sk-h">Skills</h2></div>
-    <div class="section-body">
-      <dl class="skills">
-        <div>
-          <dt>Methods</dt>
-          <dd>Vision foundation models (DINOv3, ViT, SwinV2, masked pretraining), self-supervised and contrastive learning, diffusion models, vision–language models, domain adaptation and generalization, federated learning, learning with noisy labels, segmentation (SAM), anomaly detection</dd>
-        </div>
-        <div>
-          <dt>Efficiency and scale</dt>
-          <dd>Compact architectures, parameter-efficient fine-tuning (QLoRA), distributed training (DeepSpeed), WebDataset streaming, multiprocessing data pipelines</dd>
-        </div>
-        <div>
-          <dt>Imaging data</dt>
-          <dd>OCT B-scans and volumes, OCT angiography, aerial imagery, industrial inspection imagery</dd>
-        </div>
-        <div>
-          <dt>Languages and tools</dt>
-          <dd>Python, C/C++, Java, SQL, Julia; PyTorch, Hugging Face, Flower, OpenCV, scikit-learn, TensorFlow; Git, Docker, Linux, Azure, AWS SageMaker, LaTeX</dd>
-        </div>
-        <div>
-          <dt>Spoken languages</dt>
-          <dd>English (fluent), Persian (native)</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
   <!-- ============ Contact ============ -->
   <section class="section contact" id="contact" aria-labelledby="ct-h">
     <div class="rail"><h2 id="ct-h">Contact</h2></div>
     <div class="section-body">
-      <p class="note">Email is the fastest way to reach me.</p>
+      <p class="note">Email is the fastest way to reach me about roles and collaborations.</p>
       <p class="contact-email"><a href="mailto:sina.gholami72@gmail.com">sina.gholami72@gmail.com</a></p>
       <ul class="links">
         <li><a href="https://scholar.google.com/citations?user=8UiUh70AAAAJ">Google Scholar</a></li>
@@ -922,6 +935,7 @@ b, strong { font-weight: 700; }
       </ul>
     </div>
   </section>
+
 </main>
 
 <footer class="site-footer">
