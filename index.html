@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sina Gholami | Computer vision for ophthalmic imaging</title>
+<meta name="description" content="Sina Gholami is a computer vision researcher and PhD candidate at UNC Charlotte building foundation models, federated learning and compact vision–language models for retinal OCT imaging.">
+<meta name="author" content="Sina Gholami">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://sinagh72.github.io/">
+
+<!-- Link previews (LinkedIn, Slack, X, email) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sina Gholami">
+<meta property="og:title" content="Sina Gholami | Computer vision for ophthalmic imaging">
+<meta property="og:description" content="Foundation models, federated learning and compact vision–language models for retinal OCT. Selected work, publications, code and experience.">
+<meta property="og:url" content="https://sinagh72.github.io/">
+<meta property="og:image" content="https://sinagh72.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sina Gholami, over a synthetic OCT scan of the retina">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M3 11h7c2.6 0 3.4 6 6 6s3.4-6 6-6h7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 23h26' stroke='%236F8BFF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<!-- Fonts: Spectral (headings) and Atkinson Hyperlegible Next (text), served by jsDelivr -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.0/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.0/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/atkinson-hyperlegible-next@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/atkinson-hyperlegible-next@5.3.0/wght-italic.css">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sina Gholami",
+  "url": "https://sinagh72.github.io/",
+  "email": "mailto:sina.gholami72@gmail.com",
+  "jobTitle": "PhD Candidate, Computer Engineering",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "University of North Carolina at Charlotte" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of Pisa" },
+    { "@type": "CollegeOrUniversity", "name": "Bahá’í Institute for Higher Education" }
+  ],
+  "knowsAbout": ["Computer vision", "Ophthalmic imaging", "Optical coherence tomography", "Federated learning", "Vision foundation models", "Vision–language models", "Diffusion models"],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=8UiUh70AAAAJ",
+    "https://github.com/sinagh72",
+    "https://www.linkedin.com/in/sina-gholami-b01161152/"
+  ]
+}
+</script>
+
+<style>
+/* ------------------------------------------------------------------
+   Tokens
+   Lightbox surface, ink text, one accent (cobalt, after the slit
+   lamp's blue filter). The hero is the scan itself, on black.
+------------------------------------------------------------------- */
+:root {
+  --surface: #F5F7F8;
+  --ink: #16202A;
+  --ink-2: #56616B;
+  --rule: #D9DEE2;
+  --accent: #2448C6;
+  --link-line: rgba(36, 72, 198, 0.42);
+  --scan-accent: #6F8BFF;
+  --serif: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pad: clamp(20px, 5vw, 64px);
+  --max: 1160px;
+  --rail: 14.5rem;
+  --header-h: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #101820;
+    --ink: #E6EBEF;
+    --ink-2: #9AA6B1;
+    --rule: #26323D;
+    --accent: #6F8BFF;
+    --link-line: rgba(111, 139, 255, 0.5);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--link-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+i, em { font-style: italic; }
+b, strong { font-weight: 700; }
+
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 50;
+  background: #fff; color: #000; padding: 10px 14px; border-radius: 6px; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* ---------------- Header ---------------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  color: #fff;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.site-header .inner {
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.brand {
+  font-family: var(--serif); font-size: 1.25rem; font-weight: 400; text-decoration: none;
+  transition: opacity .2s ease, visibility .2s;
+}
+.site-header:not(.is-solid) .brand { opacity: 0; visibility: hidden; }
+.site-header.is-solid {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--rule);
+}
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(16px, 2.4vw, 30px); }
+.site-nav a { text-decoration: none; font-size: 0.9375rem; padding: 8px 0; }
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+.site-header:not(.is-solid) :focus-visible { outline-color: var(--scan-accent); }
+.menu-toggle {
+  display: none; font: inherit; font-size: 0.9375rem; color: inherit; background: transparent;
+  border: 1px solid currentColor; border-radius: 999px; min-height: 40px; padding: 0 16px; cursor: pointer;
+}
+.site-header:not(.is-solid) .menu-toggle {
+  background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+@media (max-width: 780px) {
+  .menu-toggle { display: inline-flex; align-items: center; margin-left: auto; }
+  .site-nav {
+    display: none; position: absolute; top: var(--header-h); left: 0; right: 0;
+    background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--rule);
+    box-shadow: 0 12px 24px rgba(0,0,0,.18);
+  }
+  .menu-open .site-nav { display: block; }
+  .site-nav ul { flex-direction: column; gap: 0; padding: 6px var(--pad) 14px; }
+  .site-nav a { display: block; padding: 12px 0; font-size: 1.0625rem; }
+  .site-nav :focus-visible { outline-color: var(--accent); }
+}
+
+/* ---------------- Hero: the scan ---------------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: #000; color: #fff;
+  padding-top: var(--header-h);
+  padding-bottom: clamp(260px, 44vh, 470px);
+  padding-bottom: clamp(260px, 44svh, 470px);
+}
+.scan { position: absolute; inset: 0; z-index: 0; }
+.scan canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scan-hit {
+  position: absolute; left: 0; right: 0; bottom: 0; top: var(--band-top, 60%);
+  z-index: 2; cursor: crosshair; touch-action: pan-y;
+}
+.scan-hit:focus-visible { outline: 2px solid var(--scan-accent); outline-offset: -8px; border-radius: 6px; }
+
+.hero-intro { position: relative; z-index: 3; }
+.js .hero:not(.swept) .hero-intro,
+.js .hero:not(.swept) .scan-caption {
+  clip-path: inset(0 calc(100% - var(--sweep, 0%)) 0 0);
+  animation: unclip 0s 3s forwards;
+}
+@keyframes unclip { to { clip-path: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .hero:not(.swept) .hero-intro,
+  .js .hero:not(.swept) .scan-caption { clip-path: none; animation: none; }
+}
+.hero-intro .wrap {
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(44px, 10vh, 120px) var(--pad) 8px;
+}
+.hero h1 {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(3.1rem, 8.6vw, 7rem);
+  line-height: 0.95; letter-spacing: -0.018em;
+  margin: 0 0 0.32em;
+}
+.lede {
+  font-size: clamp(1.1875rem, 2.05vw, 1.5rem); line-height: 1.4;
+  max-width: 36ch; margin: 0 0 0.85rem;
+}
+.hero-meta { font-size: 1rem; color: rgba(255,255,255,.74); max-width: 56ch; margin: 0 0 1.75rem; }
+.hero-actions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.45);
+  background: rgba(0,0,0,.35); color: #fff;
+  font-size: 0.9375rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.btn:hover { border-color: #fff; background: rgba(255,255,255,.1); text-decoration: none; }
+.btn-primary { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+.btn-primary:hover { background: #E1E8FF; }
+.hero :focus-visible { outline-color: var(--scan-accent); }
+
+.scan-caption {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.78) 60%);
+  padding-top: 36px;
+}
+.scan-caption p {
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 16px;
+  font-size: 0.8125rem; line-height: 1.45; color: rgba(255,255,255,.72);
+}
+
+/* ---------------- Sections ---------------- */
+.section {
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(56px, 8vw, 104px) var(--pad) 0;
+  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 64px);
+}
+.rail { align-self: start; position: sticky; top: calc(var(--header-h) + 24px); }
+.rail h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.75rem, 2.5vw, 2.125rem); line-height: 1.15; letter-spacing: -0.005em;
+  margin: 0;
+}
+.section-body { min-width: 0; }
+.prose p { max-width: 66ch; margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+.portrait { margin: 1.5rem 0 0; }
+.portrait img { display: block; width: 100%; max-width: 200px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+@media (max-width: 860px) {
+  .section { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; margin-bottom: 1.25rem; }
+  .portrait { margin: 0.75rem 0 0; }
+  .portrait img { max-width: 140px; }
+}
+
+/* Selected work */
+.work { padding: 0 0 2.25rem; margin: 0 0 2.25rem; border-bottom: 1px solid var(--rule); }
+.work:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.work h3 {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(1.375rem, 2vw, 1.625rem); line-height: 1.22;
+  margin: 0 0 0.35rem; max-width: 36ch; text-wrap: balance;
+}
+.work .venue { color: var(--ink-2); font-size: 0.9375rem; margin: 0 0 0.9rem; }
+.work p { max-width: 66ch; margin: 0 0 0.85rem; }
+.work .result { border-left: 2px solid var(--accent); padding-left: 14px; }
+.work .methods { color: var(--ink-2); font-size: 0.9375rem; }
+.links {
+  list-style: none; margin: 0.9rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 4px 22px;
+  font-size: 0.9375rem; font-weight: 600;
+}
+.links a { display: inline-block; padding: 4px 0; }
+
+/* Experience and education */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline > li {
+  display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 24px;
+  padding: 0 0 1.9rem;
+}
+.timeline > li:last-child { padding-bottom: 0; }
+.when { margin: 0; padding-top: 0.2rem; color: var(--ink-2); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.timeline h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3125rem; line-height: 1.28; margin: 0; }
+.org { margin: 0.15rem 0 0.5rem; color: var(--ink-2); font-size: 0.9375rem; }
+.timeline ul { margin: 0; padding-left: 1.1em; max-width: 66ch; }
+.timeline ul li { margin: 0 0 0.3rem; }
+.timeline ul li::marker { color: var(--ink-2); }
+@media (max-width: 560px) {
+  .timeline > li { grid-template-columns: minmax(0, 1fr); }
+  .when { padding: 0 0 2px; }
+}
+
+/* Publications */
+.pub-intro { color: var(--ink-2); max-width: 66ch; margin: 0 0 1.25rem; }
+.pub-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 2rem; }
+.chip {
+  font: inherit; font-size: 0.9375rem; color: var(--ink);
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--rule); background: transparent; cursor: pointer;
+}
+.chip:hover { border-color: var(--ink-2); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chip .count { margin-left: 6px; opacity: .72; font-variant-numeric: tabular-nums; }
+.check { display: inline-flex; align-items: center; gap: 8px; margin-left: 6px; font-size: 0.9375rem; cursor: pointer; min-height: 40px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.pub-status { flex-basis: 100%; margin: 2px 0 0; color: var(--ink-2); font-size: 0.875rem; }
+.pub-group { margin: 0 0 2.5rem; }
+.pub-group:last-child { margin-bottom: 0; }
+.pub-group h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3125rem; margin: 0 0 1rem; }
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pub { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 10px; padding: 0 0 1.15rem; }
+.pub .key { padding-top: 0.12rem; color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.pub p { margin: 0; max-width: 72ch; }
+.pub .title { font-weight: 600; line-height: 1.42; }
+.pub .authors, .pub .where { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+.pub .authors { margin-top: 0.15rem; }
+.pub .authors b { color: var(--ink); }
+.first { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+/* Honors and skills */
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 0.55rem 0; border-top: 1px solid var(--rule); max-width: 66ch; }
+.plain li:first-child { border-top: 0; padding-top: 0; }
+.skills { margin: 0; }
+.skills div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 24px; padding: 0 0 1rem; }
+.skills dt { font-weight: 600; }
+.skills dd { margin: 0; max-width: 66ch; }
+@media (max-width: 560px) { .skills div { grid-template-columns: minmax(0, 1fr); } }
+
+/* Contact */
+.contact-email {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(1.6rem, 4.6vw, 3rem); line-height: 1.15;
+  margin: 0.25rem 0 1rem; overflow-wrap: anywhere;
+}
+.contact-email a { text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.contact .note { color: var(--ink-2); margin: 0; }
+
+.site-footer {
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(64px, 8vw, 104px) var(--pad) 48px;
+  color: var(--ink-2); font-size: 0.875rem;
+}
+.site-footer p { margin: 0; }
+
+@media print {
+  .site-header, .scan, .scan-hit, .scan-caption, .pub-tools, .hero-actions, .skip { display: none !important; }
+  body, .hero { background: #fff !important; color: #000 !important; }
+  .hero { padding: 0 !important; }
+  .hero-intro { clip-path: none !important; }
+  .hero-meta { color: #333 !important; }
+  .rail { position: static; }
+  .section { padding-top: 28px; }
+  a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="#top">Sina Gholami</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li data-cv><a href="cv.pdf">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="scan" aria-hidden="true">
+    <canvas id="scan"></canvas>
+    <canvas id="scan-overlay"></canvas>
+  </div>
+
+  <div class="hero-intro">
+    <div class="wrap">
+      <h1>Sina Gholami</h1>
+      <p class="lede">I build computer vision models for retinal imaging that keep working across hospitals, devices and noisy labels.</p>
+      <p class="hero-meta">PhD candidate in Computer Engineering at UNC Charlotte, graduating December 2026, and data engineer at Alcon.</p>
+      <ul class="hero-actions">
+        <li><a class="btn btn-primary" href="mailto:sina.gholami72@gmail.com">Email me</a></li>
+        <li><a class="btn" href="https://scholar.google.com/citations?user=8UiUh70AAAAJ">Google Scholar</a></li>
+        <li><a class="btn" href="https://github.com/sinagh72">GitHub</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/sina-gholami-b01161152/">LinkedIn</a></li>
+        <li data-cv><a class="btn" href="cv.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="scan-hit" tabindex="0" role="img" hidden
+       aria-label="Synthetic optical coherence tomography scan of the retina, showing its layers and the foveal pit. Use the left and right arrow keys to move the A-scan probe."></div>
+  <div class="scan-caption" aria-hidden="true" hidden>
+    <p><span>Synthetic OCT B-scan through the fovea, drawn in your browser. Point anywhere on it to read the A-scan at that spot.</span></p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ About ============ -->
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="rail">
+      <h2 id="about-h">About</h2>
+      <!-- Upload a square photo named photo.jpg to show it here. -->
+      <figure class="portrait" hidden>
+        <img src="photo.jpg" alt="Portrait of Sina Gholami" width="400" height="400" onload="this.parentNode.hidden=false">
+      </figure>
+    </div>
+    <div class="section-body prose">
+      <p>I’m a computer vision researcher working on generalizable, data-efficient deep learning for ophthalmic imaging. At UNC Charlotte’s Quantitative Imaging and AI Laboratory, advised by Dr. Minhaj Nur Alam, I pretrain vision foundation models on optical coherence tomography (OCT) from many institutions, keep them reliable under domain shift and noisy labels, make them small enough to run on site, and use diffusion and vision–language models where labeled data runs out.</p>
+      <p>My first-author work appears in <i>Communications Engineering</i> and the CVPR Workshops. I collaborate closely with retina specialists at Stanford’s Byers Eye Institute, the University of Illinois Chicago and Wake Forest School of Medicine, and I’ve taken the same methods into industry at Carl Zeiss Meditec, Topcon Healthcare and Alcon.</p>
+      <p>Next, I want to bring this work on external validation, generalization and efficient vision models to surgical video understanding.</p>
+    </div>
+  </section>
+
+  <!-- ============ Selected work ============ -->
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="rail"><h2 id="work-h">Selected work</h2></div>
+    <div class="section-body">
+
+      <article class="work">
+        <h3>Distributed training of foundation models for ophthalmic diagnosis</h3>
+        <p class="venue"><i>Communications Engineering</i>, 2025. First author.</p>
+        <p>A self-supervised, mask-based foundation encoder pretrained on seven OCT datasets, then trained three ways for comparison: locally at each site, centrally, and with federated learning.</p>
+        <p class="result">Self-supervised pretraining improved AUC by at least 10% over local models, and domain-adaptive federated learning generalized better across patient populations and imaging conditions.</p>
+        <p class="methods">Masked image modeling, federated learning, domain adaptation</p>
+        <ul class="links">
+          <li><a href="https://doi.org/10.1038/s44172-025-00341-5">Paper</a></li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <h3>FedSIR and OCT-FedSIR: federated learning when some sites have bad labels</h3>
+        <p class="venue">CVPR Workshops (FedVision), 2026, and arXiv preprint, 2026. First author.</p>
+        <p>Spectral methods that read the structure of each site’s feature representations to find sites with corrupted annotations, then relabel their data without any images leaving the site. Compact backbones (SqueezeNet, ShuffleNetV2, RegNetY-400MF) keep on-site compute and communication low.</p>
+        <p class="result">Across 117 conditions on a public dataset and two clinical cohorts (UIC and Wake Forest), OCT-FedSIR reached 86.7% mean accuracy against 79.9% for the strongest baseline, recovering 77% of corrupted labels with a 3.5% false-correction rate.</p>
+        <p class="methods">Federated learning, learning with noisy labels, spectral methods, compact models</p>
+        <ul class="links">
+          <li><a href="https://arxiv.org/abs/2604.20825">FedSIR paper</a></li>
+          <li><a href="https://arxiv.org/abs/2609.14734">OCT-FedSIR preprint</a></li>
+          <li><a href="https://github.com/sinagh72/FedSIR">Code on GitHub</a></li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <h3>LO-VLM: a compact vision–language model for OCT</h3>
+        <p class="venue"><i>Communications Medicine</i>, 2026. Co-developer.</p>
+        <p>A 247M-parameter model that classifies OCT scans and writes clinical reports, using layer-specific multimodal learning to stay small and interpretable.</p>
+        <p class="result">Outperformed larger models, including RetinaVLM and LLaVA-Med, and was assessed in a blinded evaluation by three board-certified retina specialists.</p>
+        <p class="methods">Vision–language models, report generation, efficient models</p>
+        <ul class="links">
+          <li><a href="https://doi.org/10.1038/s43856-025-01293-9">Paper</a></li>
+          <li><a href="https://huggingface.co/QIAIUNCC/LO-VLM">Model on Hugging Face</a></li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <h3>EYE-Llama: a language model for ophthalmology</h3>
+        <p class="venue"><i>iScience</i>, 2025. Co-author; I fine-tuned the model with QLoRA.</p>
+        <p>Llama 2 pretrained on ophthalmology literature and fine-tuned on eye-care question–answer pairs. The model weights and training datasets are public.</p>
+        <p class="result">Reached 0.96 accuracy on PubMedQA, ahead of every model it was compared with, and outperformed Llama 2, Meditron and ChatDoctor on MedMCQA.</p>
+        <p class="methods">Large language models, parameter-efficient fine-tuning (QLoRA)</p>
+        <ul class="links">
+          <li><a href="https://doi.org/10.1016/j.isci.2025.112984">Paper</a></li>
+          <li><a href="https://huggingface.co/QIAIUNCC">Models and data on Hugging Face</a></li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <h3>Diffusion-based pretraining for OCT disease classification</h3>
+        <p class="venue">SPIE Photonics West (Ophthalmic Technologies XXXV) and ARVO, 2025. First author.</p>
+        <p>An unsupervised pretraining method that pairs a denoising diffusion probabilistic model (DDPM) with a semantic encoder. It learns from unlabeled scans and generates diverse synthetic OCT images.</p>
+        <p class="result">The generated images improved downstream multi-disease classification.</p>
+        <p class="methods">Diffusion models, self-supervised learning, synthetic data</p>
+        <ul class="links">
+          <li><a href="https://doi.org/10.1117/12.3043373">Paper</a></li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <h3>Federated diagnosis of age-related macular degeneration, extended to FedSim</h3>
+        <p class="venue"><i>Frontiers in Medicine</i>, 2023, and SPIE Ophthalmic Technologies XXXVI, 2026. First author.</p>
+        <p>Federated AMD classification across institutions with ResNet and ViT encoders and four domain-adaptation strategies for cross-institution domain shift, later extended to foundational federated multi-task learning (FedSim).</p>
+        <p class="result">Matched or exceeded centralized baselines, with AUC gains of up to 5%.</p>
+        <p class="methods">Federated learning, domain adaptation, multi-task learning</p>
+        <ul class="links">
+          <li><a href="https://doi.org/10.3389/fmed.2023.1259017">AMD paper</a></li>
+          <li><a href="https://doi.org/10.1117/12.3081401">FedSim paper</a></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ Experience ============ -->
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="rail"><h2 id="exp-h">Experience</h2></div>
+    <div class="section-body">
+      <ol class="timeline">
+        <li>
+          <p class="when">Aug 2026 – now</p>
+          <div>
+            <h3>Data Engineer, Alcon</h3>
+            <p class="org">Remote, United States</p>
+            <ul>
+              <li>Built a Streamlit tool and ML pipeline on AWS S3 for CT, microscope and OCT images: sub-pixel gap, eccentricity and seal-thickness measurement, plus unsupervised edge-defect detection with U-Net, PaDiM and PatchCore.</li>
+              <li>Covered the pipeline with more than 100 automated tests.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jun – Aug 2026</p>
+          <div>
+            <h3>Algorithm Intern, Topcon Healthcare</h3>
+            <p class="org">Remote, United States</p>
+            <ul>
+              <li>Built privacy-preserving federated learning pipelines for diabetic retinopathy classification across distributed multi-site clinical datasets, improving cross-site generalization without centralizing patient data.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jun – Dec 2025</p>
+          <div>
+            <h3>AI/ML Engineer, Carl Zeiss Meditec</h3>
+            <p class="org">Remote, United States</p>
+            <ul>
+              <li>Pretrained and adapted a DINOv3 vision foundation model to ophthalmic imaging, with smart cropping and WebDataset streaming for large-scale data loading; segmentation Dice improved by 2–5% over supervised baselines.</li>
+              <li>Designed OCT denoising and enhancement pipelines (Gaussian, median, bilateral, wavelet and Wiener filtering) with quantitative tuning, improving image quality and downstream model performance.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">May 2023 – now</p>
+          <div>
+            <h3>Graduate Research Assistant, Quantitative Imaging and AI Laboratory</h3>
+            <p class="org">Department of Electrical and Computer Engineering, UNC Charlotte. PI: Dr. Minhaj Nur Alam.</p>
+            <ul>
+              <li>Foundation models, federated learning, label-noise robustness, diffusion and vision–language models for OCT, with clinical partners at Stanford, UIC and Wake Forest. See <a href="#work">Selected work</a>.</li>
+              <li>Released code and models publicly: FedSIR on GitHub, EYE-Llama weights and datasets on Hugging Face.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jan 2023 – May 2024</p>
+          <div>
+            <h3>Graduate Teaching Assistant</h3>
+            <p class="org">Department of Electrical and Computer Engineering, UNC Charlotte</p>
+            <ul>
+              <li>Senior Design I and II (capstone), 2023–2024</li>
+              <li>Computer Programming, Spring 2024</li>
+              <li>AI for Robotics and Automation, Fall 2023</li>
+              <li>AI in Biomedical Applications, Spring 2023</li>
+              <li>Systems and Electronics Lab (ECGR 3155), Spring 2023</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Aug – Dec 2022</p>
+          <div>
+            <h3>AI/ML Engineer, FlySight S.r.l.</h3>
+            <p class="org">Livorno, Italy</p>
+            <ul>
+              <li>Built segmentation models combining convolution and attention for aerial imagery, improving performance by about 20% and generalizing better with limited data.</li>
+              <li>Automated large-scale TIFF imagery pipelines (download, tiling, segmentation, reconstruction) with multiprocessing and validation.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Publications ============
+       To add a paper: copy an <li class="pub"> block into the right group.
+       Add data-first to the <li> for first-author papers. Counts update on their own. -->
+  <section class="section" id="publications" aria-labelledby="pubs-h">
+    <div class="rail"><h2 id="pubs-h">Publications</h2></div>
+    <div class="section-body">
+      <p class="pub-intro">Keys such as J6 match the numbering in my CV. Citation counts are on <a href="https://scholar.google.com/citations?user=8UiUh70AAAAJ">Google Scholar</a>.</p>
+
+      <div class="pub-tools" role="group" aria-label="Filter publications" hidden>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="count"></span></button>
+        <button class="chip" type="button" data-filter="journal" aria-pressed="false">Journal articles<span class="count"></span></button>
+        <button class="chip" type="button" data-filter="conference" aria-pressed="false">Conference papers<span class="count"></span></button>
+        <button class="chip" type="button" data-filter="preprint" aria-pressed="false">Preprints<span class="count"></span></button>
+        <button class="chip" type="button" data-filter="abstract" aria-pressed="false">Abstracts<span class="count"></span></button>
+        <label class="check"><input type="checkbox" id="first-only"> First author only</label>
+        <p class="pub-status" aria-live="polite"></p>
+      </div>
+
+      <section class="pub-group" data-type="journal" aria-labelledby="pj-h">
+        <h3 id="pj-h">Journal articles</h3>
+        <ol class="pubs">
+          <li class="pub">
+            <span class="key">J1</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1016/j.xops.2025.101030">Federated learning for multi-disease ophthalmic diagnostics using OCT angiography</a></p>
+              <p class="authors">Nabil AS, <b>Gholami S</b>, Leng T, Lim JI, Alam MN</p>
+              <p class="where"><i>Ophthalmology Science</i>, 2026</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">J2</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.3389/fsysb.2026.1717398">Multi-OCT-SelfNet: integrating self-supervised learning with multi-source data fusion for enhanced multi-class retinal disease classification</a></p>
+              <p class="authors">Jannat FE, <b>Gholami S</b>, Lim JI, Leng T, Alam MN, Tabkhi H</p>
+              <p class="where"><i>Frontiers in Systems Biology</i>, 2026</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">J3</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1038/s43856-025-01293-9">Compact vision language models enable efficient and interpretable optical coherence tomography through layer-specific multimodal learning</a></p>
+              <p class="authors">Haghighi T, <b>Gholami S</b>, Sokol JT, Biswas A, Lim JI, Leng T, Thompson AC, Tabkhi H, Alam MN</p>
+              <p class="where"><i>Communications Medicine</i>, 2026</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">J4</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1016/j.isci.2025.112984">EYE-Llama, an in-domain large language model for ophthalmology</a></p>
+              <p class="authors">Haghighi T, <b>Gholami S</b>, Sokol JT, Kishnani E, Ahsaniyan A, Rahmanian H, Hedayati F, Leng T, Alam MN</p>
+              <p class="where"><i>iScience</i>, 2025</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">J5</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.3389/fdata.2025.1609124">OCT-SelfNet: a self-supervised framework with multi-source datasets for generalized retinal disease detection</a></p>
+              <p class="authors">Jannat FE, <b>Gholami S</b>, Alam MN, Tabkhi H</p>
+              <p class="where"><i>Frontiers in Big Data</i>, 2025</p>
+            </div>
+          </li>
+          <li class="pub" data-first>
+            <span class="key">J6</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1038/s44172-025-00341-5">Distributed training of foundation models for ophthalmic diagnosis</a></p>
+              <p class="authors"><b>Gholami S</b>, Jannat FE, Thompson AC, Ong SSY, Lim JI, Leng T, Tabkhivayghan H, Alam MN</p>
+              <p class="where"><i>Communications Engineering</i>, 2025. <span class="first">First author</span></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">J7</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1016/j.apjo.2024.100096">Artificial intelligence for retinal diseases</a></p>
+              <p class="authors">Lim JI, Rachitskaya AV, Hallak JA, <b>Gholami S</b>, Alam MN</p>
+              <p class="where"><i>Asia-Pacific Journal of Ophthalmology</i>, 2024</p>
+            </div>
+          </li>
+          <li class="pub" data-first>
+            <span class="key">J8</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.3389/fmed.2023.1259017">Federated learning for diagnosis of age-related macular degeneration</a></p>
+              <p class="authors"><b>Gholami S</b>, Lim JI, Leng T, Ong SSY, Thompson AC, Alam MN</p>
+              <p class="where"><i>Frontiers in Medicine</i>, 2023. <span class="first">First author</span></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="pub-group" data-type="conference" aria-labelledby="pc-h">
+        <h3 id="pc-h">Conference papers</h3>
+        <ol class="pubs">
+          <li class="pub" data-first>
+            <span class="key">C1</span>
+            <div>
+              <p class="title"><a href="https://arxiv.org/abs/2604.20825">FedSIR: Spectral client identification and relabeling for federated learning with noisy labels</a></p>
+              <p class="authors"><b>Gholami S</b>, Ali A, Haghighi T, Arafa A, Alam MN</p>
+              <p class="where">IEEE/CVF CVPR Workshops (FedVision), 2026. <a href="https://github.com/sinagh72/FedSIR">Code</a>. <span class="first">First author</span></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">C2</span>
+            <div>
+              <p class="title"><a href="https://arxiv.org/abs/2604.22139">Anatomy-aware unsupervised detection and localization of retinal abnormalities in optical coherence tomography</a></p>
+              <p class="authors">Haghighi T, <b>Gholami S</b>, Tabkhi H, Alam MN</p>
+              <p class="where">IEEE/CVF CVPR Workshops (CV4Clinical), 2026</p>
+            </div>
+          </li>
+          <li class="pub" data-first>
+            <span class="key">C3</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1117/12.3081401">FedSim: foundational federated multi-task learning for ophthalmic diagnostics</a></p>
+              <p class="authors"><b>Gholami S</b>, Ali A, Kamanda H, Haghighi T, Ong SSY, Lim JI, Leng T, Arafa A, Alam MN</p>
+              <p class="where">Proc. SPIE 13831, Ophthalmic Technologies XXXVI, 2026. <span class="first">First author</span></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">C4</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1109/BHI67747.2025.11269560">FedTED: Federated learning for robust thyroid eye disease detection with masked autoencoders</a></p>
+              <p class="authors">Lau WT, McCarthy A, Tian Y, Nielsen C, Chelliah R, <b>Gholami S</b>, Kossler A, Alam M, Glass LD, Thakoor KA</p>
+              <p class="where">IEEE EMBS International Conference on Biomedical and Health Informatics (BHI), 2025</p>
+            </div>
+          </li>
+          <li class="pub" data-first>
+            <span class="key">C5</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1117/12.3043373">Denoising diffusion probabilistic models for classifying ophthalmic disease</a></p>
+              <p class="authors"><b>Gholami S</b>, Jannat FE, Haghighi T, Thompson AC, Ong SSY, Lim JI, Leng T, Tabkhivayghan H, Alam MN</p>
+              <p class="where">Proc. SPIE, Ophthalmic Technologies XXXV (Photonics West), 2025. <span class="first">First author</span></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="pub-group" data-type="preprint" aria-labelledby="pp-h">
+        <h3 id="pp-h">Preprints</h3>
+        <ol class="pubs">
+          <li class="pub" data-first>
+            <span class="key">P1</span>
+            <div>
+              <p class="title"><a href="https://arxiv.org/abs/2609.14734">OCT-FedSIR: Toward trustworthy federated ophthalmic learning under annotation noise</a></p>
+              <p class="authors"><b>Gholami S</b>, Ali A, Haghighi T, Badhon RH, Emam B, Ong SSY, Thompson AC, Leng T, Arafa A, Lim JI, Alam MN</p>
+              <p class="where">arXiv:2609.14734, 2026. <span class="first">First author</span></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">P2</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1101/2025.05.27.25328446">Multi-class classification of central and non-central geographic atrophy using optical coherence tomography</a></p>
+              <p class="authors">Siraz S, Kamanda H, <b>Gholami S</b>, Nabil AS, Ong SSY, Alam MN</p>
+              <p class="where">medRxiv, 2025</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="pub-group" data-type="abstract" aria-labelledby="pa-h">
+        <h3 id="pa-h">Conference abstracts and presentations</h3>
+        <ol class="pubs">
+          <li class="pub" data-first>
+            <span class="key">A1</span>
+            <div>
+              <p class="title">Diffusion-based foundational model for multi-disease ophthalmic diagnosis</p>
+              <p class="authors"><b>Gholami S</b>, Jannat FE, Haghighi T, Ong SSY, Tabkhivayghan H, Lim JI, Leng T, Alam MN</p>
+              <p class="where">ARVO 2025, <i>Investigative Ophthalmology &amp; Visual Science</i> 66(8). <span class="first">First author</span></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">A2</span>
+            <div>
+              <p class="title">A federated learning framework for multi-center OCTA-based disease classification</p>
+              <p class="authors">Nabil AS, <b>Gholami S</b>, Lim JI, Alam MN</p>
+              <p class="where">ARVO 2025, <i>Investigative Ophthalmology &amp; Visual Science</i> 66(8)</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">A3</span>
+            <div>
+              <p class="title">A vision-language model to generate high-quality OCT images from text prompts</p>
+              <p class="authors">Haghighi T, <b>Gholami S</b>, Nabil AS, Lim JI, Leng T, Thompson AC, Alam MN</p>
+              <p class="where">ARVO 2025, <i>Investigative Ophthalmology &amp; Visual Science</i> 66(8)</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">A4</span>
+            <div>
+              <p class="title">Diffusion based OCT to OCTA translation</p>
+              <p class="authors">Badhon RH, <b>Gholami S</b>, Thompson AC, Lim JI, Leng T, Alam MN</p>
+              <p class="where">ARVO 2025, <i>Investigative Ophthalmology &amp; Visual Science</i> 66:1480</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">A5</span>
+            <div>
+              <p class="title">Evaluating large language models for ophthalmic data interpretation</p>
+              <p class="authors">Alam MN, Haghighi T, <b>Gholami S</b>, Vupparaboina K, Bollepalli S, Chhablani J</p>
+              <p class="where">ARVO 2025, <i>Investigative Ophthalmology &amp; Visual Science</i> 66(8)</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">A6</span>
+            <div>
+              <p class="title">Automated OCT report generation using foundation models</p>
+              <p class="authors">DiCenzo BM, Du KC, Bollepalli S, Doshi U, Gadari A, Vupparaboina SC, Haghighi T, DeCicco J, <b>Gholami S</b>, Alam MN, Sahel JA, Chhablani J, Vupparaboina KK</p>
+              <p class="where">ARVO 2025, <i>Investigative Ophthalmology &amp; Visual Science</i> 66(8)</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">A7</span>
+            <div>
+              <p class="title">AR-EyeLLAMA: Intelligent conversational digital humans for ophthalmology</p>
+              <p class="authors">Haghighi T, <b>Gholami S</b>, Lim JI, Leng T, Stanley L, Prabhu VG, Alam MN</p>
+              <p class="where"><i>Investigative Ophthalmology &amp; Visual Science</i> 66(10):PB0094, 2025</p>
+            </div>
+          </li>
+          <li class="pub" data-first>
+            <span class="key">A8</span>
+            <div>
+              <p class="title">FedMiM: Domain-adaptive federated learning for classifying age-related macular degeneration</p>
+              <p class="authors"><b>Gholami S</b>, Jannat FE, Ong SSY, Thompson AC, Lim JI, Leng T, Tabkhivayghan H, Alam MN</p>
+              <p class="where">ARVO 2024, <i>Investigative Ophthalmology &amp; Visual Science</i> 65(7):2769. <span class="first">First author</span></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="key">A9</span>
+            <div>
+              <p class="title">Assessing the potential and capabilities of large language models trained on in-domain ophthalmology data</p>
+              <p class="authors">Alam MN, Haghighi T, <b>Gholami S</b>, Leng T</p>
+              <p class="where">ARVO 2024, <i>Investigative Ophthalmology &amp; Visual Science</i> 65(7):5656</p>
+            </div>
+          </li>
+          <li class="pub" data-first>
+            <span class="key">A10</span>
+            <div>
+              <p class="title">A federated learning framework for training multi-class OCT classification models</p>
+              <p class="authors"><b>Gholami S</b>, Leng T, Alam MN</p>
+              <p class="where">ARVO Imaging in the Eye 2023, <i>Investigative Ophthalmology &amp; Visual Science</i> 64(9):PB005. <span class="first">First author</span></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ Education ============ -->
+  <section class="section" id="education" aria-labelledby="edu-h">
+    <div class="rail"><h2 id="edu-h">Education</h2></div>
+    <div class="section-body">
+      <ol class="timeline">
+        <li>
+          <p class="when">2023 – 2026</p>
+          <div>
+            <h3>Ph.D., Computer Engineering</h3>
+            <p class="org">University of North Carolina at Charlotte</p>
+            <ul>
+              <li>Dissertation: <i>Foundation of Federated Learning Frameworks for Ophthalmic Diagnostics</i></li>
+              <li>Advisor: Dr. Minhaj Nur Alam. GPA 4.0/4.0. Expected December 2026.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">2019 – 2022</p>
+          <div>
+            <h3>M.Sc., Computer Engineering (Artificial Intelligence and Data Engineering)</h3>
+            <p class="org">University of Pisa, Italy</p>
+            <ul>
+              <li>Final grade 110/110.</li>
+              <li>Merit-based grant; admitted among the top seven candidates.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">2012 – 2017</p>
+          <div>
+            <h3>B.Sc., Computer Science</h3>
+            <p class="org">Bahá’í Institute for Higher Education (BIHE), Tehran, Iran</p>
+            <ul>
+              <li>GPA 3.56/4.0.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Honors ============ -->
+  <section class="section" id="honors" aria-labelledby="hon-h">
+    <div class="rail"><h2 id="hon-h">Honors and awards</h2></div>
+    <div class="section-body">
+      <ul class="plain">
+        <li>Retina Research Foundation / Joseph M. and Eula C. Lawrence Travel Grant, ARVO</li>
+        <li>First Place, 23rd Annual Graduate Research Symposium, UNC Charlotte</li>
+        <li>Joanna R. Baker Memorial Graduate Fellowship, UNC Charlotte</li>
+        <li>Bharatkumar S. Joshi Memorial Scholarship, UNC Charlotte</li>
+        <li>Early Doctoral Student Summer Graduate Fellowship, UNC Charlotte</li>
+        <li>Center for Biomedical Engineering and Sciences (CBES) Trainee Travel Award, UNC Charlotte</li>
+        <li>Merit-Based Grant, University of Pisa</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Skills ============ -->
+  <section class="section" id="skills" aria-labelledby="sk-h">
+    <div class="rail"><h2 id="sk-h">Skills</h2></div>
+    <div class="section-body">
+      <dl class="skills">
+        <div>
+          <dt>Methods</dt>
+          <dd>Vision foundation models (DINOv3, ViT, SwinV2, masked pretraining), self-supervised and contrastive learning, diffusion models, vision–language models, domain adaptation and generalization, federated learning, learning with noisy labels, segmentation (SAM), anomaly detection</dd>
+        </div>
+        <div>
+          <dt>Efficiency and scale</dt>
+          <dd>Compact architectures, parameter-efficient fine-tuning (QLoRA), distributed training (DeepSpeed), WebDataset streaming, multiprocessing data pipelines</dd>
+        </div>
+        <div>
+          <dt>Imaging data</dt>
+          <dd>OCT B-scans and volumes, OCT angiography, aerial imagery, industrial inspection imagery</dd>
+        </div>
+        <div>
+          <dt>Languages and tools</dt>
+          <dd>Python, C/C++, Java, SQL, Julia; PyTorch, Hugging Face, Flower, OpenCV, scikit-learn, TensorFlow; Git, Docker, Linux, Azure, AWS SageMaker, LaTeX</dd>
+        </div>
+        <div>
+          <dt>Spoken languages</dt>
+          <dd>English (fluent), Persian (native)</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="section contact" id="contact" aria-labelledby="ct-h">
+    <div class="rail"><h2 id="ct-h">Contact</h2></div>
+    <div class="section-body">
+      <p class="note">Email is the fastest way to reach me.</p>
+      <p class="contact-email"><a href="mailto:sina.gholami72@gmail.com">sina.gholami72@gmail.com</a></p>
+      <ul class="links">
+        <li><a href="https://scholar.google.com/citations?user=8UiUh70AAAAJ">Google Scholar</a></li>
+        <li><a href="https://github.com/sinagh72">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sina-gholami-b01161152/">LinkedIn</a></li>
+        <li data-cv><a href="cv.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Sina Gholami. Charlotte, North Carolina. Updated December 2026.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document;
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* ---------- Header turns solid once less than ~120px of the hero shows ----------
+     Observing the whole hero (not a thin sentinel) also catches jumps such as
+     opening a #publications link directly. */
+  var header = doc.querySelector('.site-header');
+  var heroEl = doc.querySelector('.hero');
+  if ('IntersectionObserver' in window && heroEl) {
+    new IntersectionObserver(function (entries) {
+      header.classList.toggle('is-solid', !entries[0].isIntersecting);
+    }, { rootMargin: '-184px 0px 0px 0px' }).observe(heroEl);
+  } else {
+    header.classList.add('is-solid');
+  }
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = doc.querySelector('.menu-toggle');
+  var nav = doc.getElementById('site-nav');
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('menu-open', open);
+  }
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('menu-open')) { setMenu(false); toggle.focus(); }
+    });
+  }
+
+  /* ---------- CV links hide themselves until cv.pdf is uploaded ---------- */
+  if (/^https?:$/.test(location.protocol) && window.fetch) {
+    fetch('cv.pdf', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      var type = r.headers.get('content-type') || '';
+      if (!r.ok || type.indexOf('pdf') === -1) {
+        doc.querySelectorAll('[data-cv]').forEach(function (el) { el.hidden = true; });
+      }
+    }).catch(function () {});
+  }
+
+  /* ---------- Publication filters ---------- */
+  var pubSec = doc.getElementById('publications');
+  if (pubSec) {
+    var tools = pubSec.querySelector('.pub-tools');
+    var chips = pubSec.querySelectorAll('[data-filter]');
+    var firstOnly = doc.getElementById('first-only');
+    var status = pubSec.querySelector('.pub-status');
+    var groups = pubSec.querySelectorAll('.pub-group');
+    var current = 'all';
+    var apply = function () {
+      var shown = 0, total = 0;
+      groups.forEach(function (g) {
+        var inType = current === 'all' || g.getAttribute('data-type') === current, any = 0;
+        g.querySelectorAll('.pub').forEach(function (li) {
+          total++;
+          var ok = inType && (!firstOnly.checked || li.hasAttribute('data-first'));
+          li.hidden = !ok;
+          if (ok) { any++; shown++; }
+        });
+        g.hidden = !any;
+      });
+      status.textContent = shown === total
+        ? 'Showing all ' + total + ' publications'
+        : 'Showing ' + shown + ' of ' + total + ' publications';
+    };
+    chips.forEach(function (chip) {
+      var t = chip.getAttribute('data-filter');
+      var n = t === 'all'
+        ? pubSec.querySelectorAll('.pub').length
+        : pubSec.querySelectorAll('.pub-group[data-type="' + t + '"] .pub').length;
+      var c = chip.querySelector('.count');
+      if (c) c.textContent = n;
+      chip.addEventListener('click', function () {
+        current = t;
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === chip)); });
+        apply();
+      });
+    });
+    firstOnly.addEventListener('change', apply);
+    tools.hidden = false;
+    apply();
+  }
+
+  /* ---------- Synthetic OCT B-scan ----------
+     The retina is modelled as layers whose thickness follows the foveal pit:
+     inner layers thin to nothing at the fovea, the outer nuclear layer
+     thickens, the RNFL grows toward the nasal side. Speckle is laterally
+     elongated multiplicative noise; vessels cast shadows, as they do in OCT. */
+  var cv = doc.getElementById('scan');
+  var ov = doc.getElementById('scan-overlay');
+  var hit = doc.querySelector('.scan-hit');
+  var cap = doc.querySelector('.scan-caption');
+  var intro = doc.querySelector('.hero-intro');
+  if (!cv || !cv.getContext || !heroEl || !intro) return;
+
+  var ACCENT = '#6F8BFF';
+  var NB = 14; // 13 layers -> 14 boundaries per column
+  //            RNFL  GCL   IPL   INL   OPL   ONL   ELM   MZ    EZ    IZ    RPE   CC    Choroid
+  var REFL = [0.74, 0.40, 0.56, 0.27, 0.54, 0.14, 0.46, 0.22, 0.82, 0.50, 0.92, 0.58, 0.40];
+  var LABELS = [[0, 'RNFL'], [1, 'GCL'], [2, 'IPL'], [3, 'INL'], [4, 'OPL'], [5, 'ONL'], [8, 'EZ'], [10, 'RPE'], [12, 'Choroid']];
+
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function sstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+
+  function build(W, H, top) {
+    var B = H - top, T = 0.46 * B;
+    var xf = W * (W < 640 ? 0.42 : 0.58), sg = clamp(Math.max(0.085 * W, 0.45 * T), 34, 160);
+    var bnd = new Float32Array(W * NB), th = new Float32Array(13), minTop = 1e9;
+    for (var x = 0; x < W; x++) {
+      var u = x / (W - 1) * 2 - 1, d = (x - xf) / sg, p = Math.exp(-d * d);
+      var ring = Math.exp(-Math.pow(Math.abs(d) - 1.7, 2)), nasal = sstep(xf, W, x);
+      th[0] = T * (0.05 + 0.13 * nasal) * (1 - 0.96 * p);
+      th[1] = T * 0.12 * (1 + 0.55 * ring) * (1 - 0.97 * p);
+      th[2] = T * 0.10 * (1 + 0.30 * ring) * (1 - 0.95 * p);
+      th[3] = T * 0.10 * (1 + 0.30 * ring) * (1 - 0.93 * p);
+      th[4] = T * 0.07 * (1 - 0.85 * p);
+      th[5] = T * (0.22 + 0.17 * p);
+      th[6] = Math.max(1, T * 0.012);
+      th[7] = T * (0.05 + 0.02 * p);
+      th[8] = Math.max(2, T * 0.03);
+      th[9] = Math.max(2, T * (0.04 + 0.03 * p));
+      th[10] = Math.max(3, T * 0.05);
+      th[11] = Math.max(2, B * 0.022);
+      th[12] = B * 0.22 * (1 + 0.15 * p) * (1 + 0.06 * Math.sin(u * 5.3 + 1.1));
+      var y = -0.07 * B * u * u + 0.012 * B * u; // bottom of the RPE; the eye's curvature
+      var o = x * NB;
+      bnd[o + 11] = y;
+      for (var k = 10; k >= 0; k--) { y -= th[k]; bnd[o + k] = y; }
+      bnd[o + 12] = bnd[o + 11] + th[11];
+      bnd[o + 13] = bnd[o + 12] + th[12];
+      if (bnd[o] < minTop) minTop = bnd[o];
+    }
+    var shift = top + 0.05 * B - minTop;
+    for (var i = 0; i < bnd.length; i++) bnd[i] += shift;
+    return { W: W, H: H, top: top, B: B, xf: xf, sg: sg, bnd: bnd };
+  }
+
+  function paint(g, seed) {
+    var W = g.W, H = g.H, B = g.B, bnd = g.bnd, R = rng(seed), N = W * H;
+    var base = new Float32Array(N), x, y, i;
+
+    // Choroidal vessel lumens (dark, elongated), larger in the deeper layer
+    var lum = new Float32Array(N); lum.fill(1);
+    var nv = Math.round(W / 24);
+    for (i = 0; i < nv; i++) {
+      var cx = R() * W, ci = clamp(cx | 0, 0, W - 1) * NB, t0 = bnd[ci + 12], t1 = bnd[ci + 13];
+      var dep = 0.18 + 0.7 * Math.sqrt(R()), cy = t0 + dep * (t1 - t0);
+      var rx = (5 + 26 * dep) * (0.55 + 0.6 * R()) * B / 380, ry = rx * (0.2 + 0.16 * R());
+      ry = Math.max(1.5, Math.min(ry, (t1 - t0) * 0.26));
+      var tilt = (R() - 0.5) * 0.35;
+      var xa = Math.max(0, Math.floor(cx - rx)), xb = Math.min(W - 1, Math.ceil(cx + rx));
+      var ya = Math.max(0, Math.floor(cy - ry - rx * 0.2)), yb = Math.min(H - 1, Math.ceil(cy + ry + rx * 0.2));
+      for (y = ya; y <= yb; y++) for (x = xa; x <= xb; x++) {
+        var ex = (x + 0.5 - cx) / rx, ey = (y + 0.5 - cy - tilt * (x + 0.5 - cx)) / ry, e2 = ex * ex + ey * ey;
+        if (e2 < 1) { var f = 0.14 + 0.76 * e2 * e2 * e2; if (f < lum[y * W + x]) lum[y * W + x] = f; }
+      }
+    }
+
+    // Retinal vessels: bright cross-sections that shadow everything below them
+    var shade = new Float32Array(W); shade.fill(1);
+    var shadeTop = new Float32Array(W); shadeTop.fill(1e9);
+    var ves = [];
+    [0.07, 0.25, 0.39, 0.8, 0.93].forEach(function (fx, j) {
+      var vx = fx * W, vi = clamp(vx | 0, 0, W - 1) * NB;
+      if (Math.abs(vx - g.xf) < 1.8 * g.sg) return; // the fovea is avascular
+      var r = clamp(0.014 * B, 2.5, 7.5) * (j % 2 ? 0.75 : 1.1);
+      var vy = bnd[vi] + Math.max(r + 1.5, (bnd[vi + 1] - bnd[vi]) * 0.55 + r * 0.4);
+      ves.push([vx, vy, r]);
+      for (var xx = Math.max(0, Math.floor(vx - 3 * r)); xx <= Math.min(W - 1, Math.ceil(vx + 3 * r)); xx++) {
+        var dd = (xx + 0.5 - vx) / (r * 1.05), s = 1 - 0.42 * Math.exp(-dd * dd * dd * dd);
+        if (s < shade[xx]) { shade[xx] = s; shadeTop[xx] = vy + r * 0.8; }
+      }
+    });
+
+    // Layer reflectivity, column by column
+    for (x = 0; x < W; x++) {
+      var o = x * NB, k = 0, ilm = bnd[o], bot = bnd[o + 13];
+      for (y = 0; y < H; y++) {
+        var yc = y + 0.5, v;
+        if (yc < ilm) v = 0.012;
+        else if (yc >= bot) v = 0.02 + 0.2 * Math.exp(-(yc - bot) / (0.055 * B));
+        else {
+          while (k < 12 && yc >= bnd[o + k + 1]) k++;
+          v = REFL[k];
+          var fr = yc - bnd[o + k];
+          if (fr < 1) v = (k > 0 ? REFL[k - 1] : 0.012) * (1 - fr) + v * fr;
+          if (k === 12) v *= lum[y * W + x];
+          v *= 1 - 0.16 * Math.min(1, (yc - ilm) / B);
+        }
+        if (yc > shadeTop[x]) v *= shade[x];
+        base[y * W + x] = v;
+      }
+    }
+    ves.forEach(function (vv) {
+      var vx = vv[0], vy = vv[1], r = vv[2];
+      for (var yy = Math.max(0, Math.floor(vy - r)); yy <= Math.min(H - 1, Math.ceil(vy + r)); yy++)
+        for (var xx = Math.max(0, Math.floor(vx - r)); xx <= Math.min(W - 1, Math.ceil(vx + r)); xx++) {
+          var ax = (xx + 0.5 - vx) / r, ay = (yy + 0.5 - vy) / (r * 0.85), a2 = ax * ax + ay * ay;
+          if (a2 < 1) base[yy * W + xx] = Math.max(base[yy * W + xx], 0.5 + 0.3 * a2);
+        }
+    });
+
+    // Speckle: multiplicative, correlated laterally (and a little axially) like
+    // a frame-averaged clinical OCT
+    var nz = new Float32Array(N), sm = new Float32Array(N);
+    for (i = 0; i < N; i++) nz[i] = R();
+    for (y = 0; y < H; y++) {
+      var r0 = y * W, rp = (y > 0 ? y - 1 : 0) * W;
+      for (x = 0; x < W; x++) {
+        var a3 = Math.max(0, x - 3), a2i = Math.max(0, x - 2), a1 = Math.max(0, x - 1);
+        var b1 = Math.min(W - 1, x + 1), b2 = Math.min(W - 1, x + 2), b3 = Math.min(W - 1, x + 3);
+        var h = (nz[r0 + a3] + 2 * nz[r0 + a2i] + 3 * nz[r0 + a1] + 4 * nz[r0 + x]
+               + 3 * nz[r0 + b1] + 2 * nz[r0 + b2] + nz[r0 + b3]) / 16;
+        sm[r0 + x] = y > 0 ? 0.65 * h + 0.35 * sm[rp + x] : h;
+      }
+    }
+    var gray = new Float32Array(N), img = new ImageData(W, H), px = img.data;
+    for (i = 0; i < N; i++) {
+      var val = base[i] * Math.max(0.15, 1 + 3.0 * (sm[i] - 0.5)) + 0.02 * (nz[i] - 0.5);
+      val = val < 0 ? 0 : val > 1 ? 1 : val;
+      val = Math.pow(val, 1.05);
+      gray[i] = val;
+      var c8 = (val * 255 + 0.5) | 0, q = i * 4;
+      px[q] = c8; px[q + 1] = c8; px[q + 2] = c8; px[q + 3] = 255;
+    }
+    return { img: img, gray: gray };
+  }
+
+  var S = null, probe = null, ready = false, raf = 0, drawRaf = 0, sctx = null, octx = null, off = null;
+
+  var capText = cap.querySelector('span');
+  function measure() {
+    cap.hidden = false; // shown from the start, revealed by the sweep
+    var hr = heroEl.getBoundingClientRect(), ir = intro.getBoundingClientRect(), cr = capText.getBoundingClientRect();
+    var W = Math.round(hr.width), H = Math.round(hr.height);
+    var top = clamp(Math.round(ir.bottom - hr.top + 24), 120, H - 200);
+    return { W: W, H: H, top: top, cap: { l: cr.left - hr.left, r: cr.right - hr.left, t: cr.top - hr.top } };
+  }
+
+  function setup(animate) {
+    var m = measure();
+    var k = Math.min(1, 1600 / m.W); // internal resolution cap for very wide screens
+    var Wi = Math.max(2, Math.round(m.W * k)), Hi = Math.max(2, Math.round(m.H * k));
+    var g = build(Wi, Hi, m.top * k);
+    var out = paint(g, 7);
+    S = { m: m, k: k, g: g, gray: out.gray };
+    cv.width = Wi; cv.height = Hi; sctx = cv.getContext('2d');
+    off = doc.createElement('canvas'); off.width = Wi; off.height = Hi;
+    off.getContext('2d').putImageData(out.img, 0, 0);
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    ov.width = Math.round(m.W * dpr); ov.height = Math.round(m.H * dpr);
+    octx = ov.getContext('2d'); octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    heroEl.style.setProperty('--band-top', m.top + 'px');
+    probe = probe == null ? clamp((g.xf + 2 * g.sg) / k, 0.12 * m.W, 0.8 * m.W) : clamp(probe, 3, m.W - 3);
+    if (animate) sweep();
+    else { sctx.drawImage(off, 0, 0); finish(false); }
+  }
+
+  // One load moment: the B-scan is acquired column by column, as an OCT scanner does,
+  // and the same sweep reveals the introduction.
+  function sweep() {
+    var W = S.m.W, H = S.m.H, Wi = cv.width, Hi = cv.height, t0 = performance.now(), dur = 1300, last = 0;
+    sctx.clearRect(0, 0, Wi, Hi);
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function frame(now) {
+      var t = clamp((now - t0) / dur, 0, 1), e = ease(t), xi = Math.round(e * Wi);
+      if (xi > last) { sctx.drawImage(off, last, 0, xi - last, Hi, last, 0, xi - last, Hi); last = xi; }
+      heroEl.style.setProperty('--sweep', (e * 100).toFixed(2) + '%');
+      var xc = e * W;
+      octx.clearRect(0, 0, W, H);
+      var grd = octx.createLinearGradient(xc - 48, 0, xc, 0);
+      grd.addColorStop(0, 'rgba(111,139,255,0)');
+      grd.addColorStop(1, 'rgba(111,139,255,0.26)');
+      octx.fillStyle = grd; octx.fillRect(xc - 48, 0, 48, H);
+      octx.fillStyle = 'rgba(196,208,255,0.95)'; octx.fillRect(xc - 1, 0, 1.5, H);
+      if (t < 1) raf = requestAnimationFrame(frame); else finish(true);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function finish(fade) {
+    heroEl.classList.add('swept');
+    heroEl.style.removeProperty('--sweep');
+    ready = true; hit.hidden = false;
+    if (fade) {
+      var t0 = performance.now();
+      var step = function (now) { var a = clamp((now - t0) / 280, 0, 1); drawProbe(a); if (a < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    } else drawProbe(1);
+  }
+
+  function drawProbe(alpha) {
+    if (!S) return;
+    var W = S.m.W, H = S.m.H, k = S.k, g = S.g, Wi = g.W, Hi = g.H, gray = S.gray;
+    var x = clamp(probe, 3, W - 3), xi = clamp(Math.round(x * k), 1, Wi - 2), o = xi * NB;
+    var ilm = g.bnd[o] / k, y0 = Math.max(S.m.top - 8, ilm - 0.1 * g.B / k), y1 = H - 6;
+    var tw = clamp(0.075 * W, 56, 112), right = x + 14 + tw < W - 8, dir = right ? 1 : -1;
+    // stop above the caption where the probe, trace or labels would cross its text
+    var span0 = Math.min(x - 60, x + dir * (14 + tw)), span1 = Math.max(x + 60, x + dir * (14 + tw));
+    if (span1 > S.m.cap.l && span0 < S.m.cap.r) y1 = Math.min(y1, S.m.cap.t - 10);
+    octx.clearRect(0, 0, W, H);
+    octx.globalAlpha = alpha;
+
+    // probe line
+    octx.fillStyle = 'rgba(111,139,255,0.85)';
+    octx.fillRect(x - 0.75, y0, 1.5, y1 - y0);
+
+    // A-scan: reflectivity against depth at this column
+    octx.beginPath();
+    for (var y = y0, first = true; y <= y1; y += 1) {
+      var yi = Math.round(y * k), s = 0, n = 0;
+      for (var dy = -3; dy <= 3; dy++) {
+        var yy = yi + dy; if (yy < 0 || yy >= Hi) continue;
+        var row = yy * Wi;
+        s += gray[row + xi - 1] + gray[row + xi] + gray[row + xi + 1]; n += 3;
+      }
+      var px = x + dir * (8 + (n ? s / n : 0) * tw);
+      if (first) { octx.moveTo(px, y); first = false; } else octx.lineTo(px, y);
+    }
+    octx.lineJoin = 'round'; octx.lineCap = 'round';
+    octx.strokeStyle = 'rgba(0,0,0,0.6)'; octx.lineWidth = 4; octx.stroke();
+    octx.strokeStyle = ACCENT; octx.lineWidth = 2; octx.stroke();
+
+    // layer names at this column, on the other side of the probe
+    octx.font = '600 11px "Atkinson Hyperlegible Next Variable", system-ui, sans-serif';
+    octx.textBaseline = 'middle';
+    octx.textAlign = right ? 'right' : 'left';
+    var lx = x - dir * 9, lastY = -1e9;
+    for (var j = 0; j < LABELS.length; j++) {
+      var li = LABELS[j][0], a = g.bnd[o + li] / k, b = g.bnd[o + li + 1] / k, cy = (a + b) / 2;
+      if (li <= 5 && b - a < 6) continue;
+      if (cy - lastY < 13 || cy > y1 - 4) continue;
+      lastY = cy;
+      octx.lineWidth = 3; octx.strokeStyle = 'rgba(0,0,0,0.85)'; octx.strokeText(LABELS[j][1], lx, cy);
+      octx.fillStyle = 'rgba(255,255,255,0.94)'; octx.fillText(LABELS[j][1], lx, cy);
+    }
+    octx.globalAlpha = 1;
+  }
+
+  function schedule() {
+    if (!drawRaf) drawRaf = requestAnimationFrame(function () { drawRaf = 0; drawProbe(1); });
+  }
+  function fromEvent(e) {
+    var r = cv.getBoundingClientRect();
+    probe = clamp(e.clientX - r.left, 3, r.width - 3);
+    schedule();
+  }
+  hit.addEventListener('pointermove', function (e) {
+    if (ready && (e.pointerType === 'mouse' || e.buttons)) fromEvent(e);
+  });
+  hit.addEventListener('pointerdown', function (e) { if (ready) fromEvent(e); });
+  hit.addEventListener('keydown', function (e) {
+    if (!ready) return;
+    var W = S.m.W, step = (e.shiftKey ? 0.1 : 0.02) * W;
+    if (e.key === 'ArrowLeft') probe -= step;
+    else if (e.key === 'ArrowRight') probe += step;
+    else if (e.key === 'Home') probe = 3;
+    else if (e.key === 'End') probe = W - 3;
+    else return;
+    e.preventDefault();
+    probe = clamp(probe, 3, W - 3);
+    schedule();
+  });
+
+  var rt = 0;
+  function onResize() {
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      if (!S) return;
+      var m = measure();
+      if (Math.abs(m.W - S.m.W) < 24 && Math.abs(m.top - S.m.top) < 12 && Math.abs(m.H - S.m.H) < 80) return;
+      var frac = probe / S.m.W;
+      cancelAnimationFrame(raf);
+      probe = frac * m.W;
+      setup(false);
+    }, 180);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(heroEl);
+  else window.addEventListener('resize', onResize);
+
+  var started = false;
+  function go() {
+    if (started) return;
+    started = true;
+    try { setup(!reduce); }
+    catch (err) { heroEl.classList.add('swept'); heroEl.style.removeProperty('--sweep'); }
+  }
+  if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(go); setTimeout(go, 600); }
+  else go();
+})();
+</script>
+</body>
+</html>
